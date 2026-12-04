@@ -578,7 +578,7 @@ CUSTOM_DOORS = [
 ]
 # 29A (rear wing): east wall shared with 31A runs A -> B, west wall W0 -> W1; partitions square to the 31A wall
 A29, B29, W0_29, W1_29 = (5.3, 12.1), (1.1, 27.5), (0.1, 10.8), (-5.5, 30.9)
-OFF29 = dict(boss=5.0, acc=3.4, corr=6.0, acc_door=0.78)
+OFF29 = dict(boss=5.0, acc=3.4, corr=6.0, acc_door=0.78, boss_door=0.60)   # boss_door: 14/15J
 def _29a_frame():
     L_ = math.dist(A29, B29); ux_, uy_ = (B29[0] - A29[0]) / L_, (B29[1] - A29[1]) / L_
     nx_, ny_ = -uy_, ux_
@@ -792,7 +792,7 @@ def interior_29a(p, top):
     width = lambda t_: math.dist(*[(q[0] * U, q[1] * U) for q in _29a_cut(t_)])
     tb, ta, tc = OFF29["boss"] * U, (OFF29["boss"] + OFF29["acc"]) * U, (OFF29["boss"] + OFF29["acc"] + OFF29["corr"]) * U
     # partitions (8 thick, square to the 31A wall); the accountant's door near the entrance
-    for t_, door_f in ((tb, None), (ta, OFF29["acc_door"]), (tc, None)):
+    for t_, door_f in ((tb, OFF29["boss_door"]), (ta, OFF29["acc_door"]), (tc, None)):
         w_ = width(t_ / U)
         if door_f is None:
             frame_box(A, ax, bx, t_ - 4, t_ + 4, 0, w_, 4, LEVEL, M + "tynk_bialy")

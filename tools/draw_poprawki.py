@@ -43,6 +43,7 @@ onw=lambda a,b,f_:(a[0]+(b[0]-a[0])*f_-0.3, a[1]+(b[1]-a[1])*f_)
 door(*onw(c2[1],c3[1],0.25),"12H: wejście do 29A",(0,150,0),dx=-200,dy=8)
 door(c2[0][0]+(c2[1][0]-c2[0][0])*PLAN["acc_door"], c2[0][1]+(c2[1][1]-c2[0][1])*PLAN["acc_door"],"drzwi do księgowej",(0,100,200),dx=20,dy=-34)
 door(*onw(W0,c1[1],0.5),"16H: drzwi do biura szefowej",(140,50,210),dx=20,dy=14)
+door(c1[0][0]+(c1[1][0]-c1[0][0])*0.60, c1[0][1]+(c1[1][1]-c1[0][1])*0.60,"14/15J: drzwi księgowa ↔ szefowa",(0,130,130),dx=24,dy=-12)
 x,y=P(*mid(c3)); lab(x-150,y-34,"ściana po lewej stronie korytarza",(220,50,0))
 x,y=P(*mid(c2)); lab(x-40,y-60,"korytarz",(120,90,0))
 for nm,(xm,ym) in PLAN["removed"]:
