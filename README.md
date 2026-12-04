@@ -7,7 +7,9 @@ ul. Narutowicza 29 w Grudziądzu (ok. 200 × 200 m), z Klubem Komputerowym TCC n
 - 78 budynków z **OpenStreetMap**, wysokości okapów i kalenic z **LiDAR (Geoportal, 2026)**, dachy dwuspadowe / płaskie tarasy
 - fasady rysowane proceduralnie (moduły stylów kamienic, szkoły, willi, oficyn, garaży), szyldy „Delikatesy u Teresy” i „Klub Komputerowy TCC”
 - przejście bramą nr 29 na podwórko, **Klub Komputerowy TCC** (7 stanowisk, bar w rogu z łukiem lady, płotek, słup, napis „TCC WINS”)
-- 12 klatek schodowych (schody kręcone) na dachy, cała broń na dachach
+- 12 klatek schodowych (schody kręcone) na dachy + schody kręcone w korytarzu oficyny 29A, cała broń na dachach
+- oficyna 29A: wejście z podwórka na korytarz, biuro księgowej, biuro szefowej (osobne wejście), ścianki prostopadłe do ściany 31A
+- piekarnia z szyldem „PIEKARNIA” (lada, regały z chlebem, piec) i wewnętrzne przejścia: nr 27 ↔ tył nr 29 ↔ piekarnia ↔ zaplecze ↔ sklep nr 29
 - osłony do gry: barykady i kontenery, światło skalibrowane
 - wersja dla SiN: mapa powiększona 1,3× (gracz SiN ma 72 jednostki i startuje 17 nad punktem), tekstury .swl
 
@@ -24,7 +26,9 @@ ul. Narutowicza 29 w Grudziądzu (ok. 200 × 200 m), z Klubem Komputerowym TCC n
 | `data/` | `data.json` (OSM), `lidar_h.json` (wysokości z LiDAR) |
 | `textures/miasto/` | tekstury .wal |
 | `maps/` | wygenerowane .map (Quake 2) i `maps/sin/` (SiN) |
-| `docs/` | plan klubu, podgląd modułów fasad |
+| `docs/plany/` | plany robocze: Klub TCC (wersje v2–v6, wybrana v4), widok z góry, plan 29A / piekarni / przejść |
+| `docs/` | podgląd modułów fasad |
+| `tools/plan_klub.py`, `draw_poprawki.py`, `render_top2.py` | rysowanie planów i widoku z góry |
 
 ## Budowanie – Quake 2
 ```

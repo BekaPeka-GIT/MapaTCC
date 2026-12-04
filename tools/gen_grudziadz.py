@@ -564,6 +564,51 @@ def spiral_stairs(cx, cy, z0, z1):
         light(cx + 50, cy + 50, zz, int(LIN * 0.6), "1 0.9 0.7")
 
 roof_spots = []
+# ---- doors and passages placed by hand on the planning drawings (metres). An opening is cut in every building
+#      whose wall runs through the point, so a passage through a shared wall opens both walls.
+CUSTOM_DOORS = [
+    # (x, y, width, height, label)
+    (None, None, 52, DOOR_H, "12H"),            # 29A entrance (computed below from the 29A layout)
+    (None, None, 46, DOOR_H, "16H"),            # 29A, the boss's office
+    (-5.81, 13.0, 52, DOOR_H, "16G"),           # bakery entrance from the courtyard
+    (-9.7, 15.15, 52, DOOR_H, "15E"),           # bakery <-> long rear building of nr 29
+    (-8.0, 9.38, 52, DOOR_H, "18E/F"),          # bakery <-> back room behind nr 29
+    (-7.0, 4.30, 52, DOOR_H, "20/21F"),         # back room <-> shop in nr 29
+    (-12.64, 18.0, 52, DOOR_H, "13/14C"),       # nr 29 rear building <-> nr 27
+]
+# 29A (rear wing): east wall shared with 31A runs A -> B, west wall W0 -> W1; partitions square to the 31A wall
+A29, B29, W0_29, W1_29 = (5.3, 12.1), (1.1, 27.5), (0.1, 10.8), (-5.5, 30.9)
+OFF29 = dict(boss=5.0, acc=3.4, corr=6.0, acc_door=0.78)
+def _29a_frame():
+    L_ = math.dist(A29, B29); ux_, uy_ = (B29[0] - A29[0]) / L_, (B29[1] - A29[1]) / L_
+    nx_, ny_ = -uy_, ux_
+    if nx_ > 0: nx_, ny_ = -nx_, -ny_                   # towards the west wall
+    return ux_, uy_, nx_, ny_
+def _29a_cut(t_):
+    ux_, uy_, nx_, ny_ = _29a_frame()
+    p_ = (A29[0] + ux_ * t_, A29[1] + uy_ * t_); dx_, dy_ = W1_29[0] - W0_29[0], W1_29[1] - W0_29[1]
+    den = nx_ * dy_ - ny_ * dx_; s_ = ((W0_29[0] - p_[0]) * dy_ - (W0_29[1] - p_[1]) * dx_) / den
+    return p_, (p_[0] + nx_ * s_, p_[1] + ny_ * s_)
+_c1 = _29a_cut(OFF29["boss"]); _c2 = _29a_cut(OFF29["boss"] + OFF29["acc"]); _c3 = _29a_cut(OFF29["boss"] + OFF29["acc"] + OFF29["corr"])
+_lerp = lambda a_, b_, f_: (a_[0] + (b_[0] - a_[0]) * f_, a_[1] + (b_[1] - a_[1]) * f_)
+CUSTOM_DOORS[0] = _lerp(_c2[1], _c3[1], 0.25) + (52, DOOR_H, "12H")
+CUSTOM_DOORS[1] = _lerp(W0_29, _c1[1], 0.5) + (46, DOOR_H, "16H")
+REPLACE_DOORS = [(0.14, 22.72), (-8.78, 12.52)]       # 29A and the bakery: only the doors above (17K goes)
+def near_c(p, c_m, r_m=1.6):
+    cx_ = sum(q[0] for q in p) / len(p); cy_ = sum(q[1] for q in p) / len(p)
+    return math.hypot(cx_ - c_m[0] * U, cy_ - c_m[1] * U) < r_m * U
+def custom_ops(a, b, L):
+    """openings from CUSTOM_DOORS that lie on the wall a->b (units)"""
+    out = []
+    for (xm, ym, w_, h_, lab_) in CUSTOM_DOORS:
+        px_, py_ = xm * U, ym * U
+        ux_, uy_ = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        s_ = (px_ - a[0]) * ux_ + (py_ - a[1]) * uy_
+        dperp = abs((px_ - a[0]) * uy_ - (py_ - a[1]) * ux_)
+        if dperp < 0.7 * U and -0.5 * U < s_ < L + 0.5 * U:
+            s_ = min(max(s_, w_ / 2 + WALL + 2), L - w_ / 2 - WALL - 2)
+            out.append((s_, w_, 0, h_, "plain"))
+    return out
 # the computer club at the end of the courtyard behind nr 29 (small building, centre ~(-3.8, 35.1) m)
 # the club: small building at the end of the nr 29 courtyard, just north of the rear wing 29A (user's aerial photo);
 # entrance in its west wall from the courtyard, towards the south end of that wall
@@ -689,6 +734,130 @@ def club_interior(p, ei):
     OVERRIDES.clear()
     print("klub komputerowy: %d stanowisk, sala %.0f x %.0f" % (n_st, L, depth))
 
+# ---------- custom interiors: 29A (corridor + stairs + offices) and the bakery ----------
+def solid_poly_holed_poly(poly, z1, z2, side_t, top_t, bot_t, hole):
+    """mass with a convex hole (any orientation): part minus hole = pieces outside each hole edge"""
+    hole = ccw(hole)
+    for part in convex_parts(poly):
+        rem = part
+        for k_ in range(len(hole)):
+            a_, b_ = hole[k_], hole[(k_ + 1) % len(hole)]
+            ex_, ey_ = b_[0] - a_[0], b_[1] - a_[1]
+            # inside of a CCW hole edge: cross(e, q - a) >= 0  <=>  ey*x - ex*y <= ey*ax - ex*ay
+            ca, cb, cc = ey_, -ex_, ey_ * a_[0] - ex_ * a_[1]
+            outside = clip_half(rem, -ca, -cb, -cc)
+            if len(outside) >= 3 and abs(area2(outside)) > 40: W(prism(outside, z1, z2, side_t, top_t, bot_t))
+            rem = clip_half(rem, ca, cb, cc)
+            if len(rem) < 3: break
+
+def spiral_stairs_rot(c, half, ax, z0, z1):
+    """spiral staircase in a square shaft rotated with the building (ax = unit vector along the building)"""
+    bx_, by_ = -ax[1], ax[0]
+    sq = [(c[0] + ax[0] * su * half + bx_ * sv * half, c[1] + ax[1] * su * half + by_ * sv * half) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    pil = [(c[0] + ax[0] * su * 6 + bx_ * sv * 6, c[1] + ax[1] * su * 6 + by_ * sv * 6) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    W(prism(pil, z0, z1 + 8, M + "beton"))
+    nst = max(1, int(math.ceil((z1 - z0) / 13.0)))
+    for k in range(1, nst + 1):
+        h = z0 + int(round((z1 - z0) * k / nst))
+        a0 = math.radians(k * 360.0 / STAIR_STEPS_REV); a1 = math.radians((k + 1) * 360.0 / STAIR_STEPS_REV)
+        wedge = sq
+        for a_, sgn in ((a0, 1), (a1, -1)):
+            nx_, ny_ = -math.sin(a_) * sgn, math.cos(a_) * sgn
+            wedge = clip_half(wedge, -nx_, -ny_, -(nx_ * c[0] + ny_ * c[1]))
+        am = (a0 + a1) / 2
+        wedge = clip_half(wedge, -math.cos(am), -math.sin(am), -(math.cos(am) * c[0] + math.sin(am) * c[1] + 6))
+        if len(wedge) >= 3: W(prism(wedge, h - 16, h, M + "beton", top_t=M + "deski"))
+    for zz in range(z0 + 110, z1, 180):
+        light(c[0] + ax[0] * 30, c[1] + ax[1] * 30, zz, int(LIN * 0.6), "1 0.9 0.7")
+
+def frame_box(origin, ax, bx, u0, u1, v0, v1, z0, z1, tex, **kw):
+    q = [(origin[0] + ax[0] * u + bx[0] * v, origin[1] + ax[1] * u + bx[1] * v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+    return W(prism(q, z0, z1, tex, **kw))
+
+def desk_set(o, ax, bx, u, v, big=False):
+    """desk against the wall at v (wall side = smaller v), chair in front, monitor on the desk"""
+    dw, dd = (60, 30) if big else (46, 24)
+    frame_box(o, ax, bx, u - dw / 2, u + dw / 2, v, v + dd, 22, 26, M + "drewno")
+    frame_box(o, ax, bx, u - dw / 2, u + dw / 2, v, v + 3, 4, 22, M + "drewno")
+    frame_box(o, ax, bx, u - 10, u + 10, v + 3, v + 7, 26, 42, M + "papa")
+    frame_box(o, ax, bx, u - 9, u + 9, v + 7, v + 9, 28, 41, M + "monitor", flags=1, value=60)
+    frame_box(o, ax, bx, u - 7, u + 7, v + 12, v + 18, 26, 28, M + "papa")
+    frame_box(o, ax, bx, u - 1, u + 1, v + dd + 11, v + dd + 13, 4, 14, M + "papa")
+    frame_box(o, ax, bx, u - 6, u + 6, v + dd + 6, v + dd + 18, 14, 17, M + "kontener_n")
+    frame_box(o, ax, bx, u - 6, u + 6, v + dd + 18, v + dd + 21, 17, 34, M + "kontener_n")
+
+def interior_29a(p, top):
+    ux_, uy_, nx_, ny_ = _29a_frame(); ax = (ux_, uy_); bx = (nx_, ny_)
+    A = (A29[0] * U, A29[1] * U)
+    width = lambda t_: math.dist(*[(q[0] * U, q[1] * U) for q in _29a_cut(t_)])
+    tb, ta, tc = OFF29["boss"] * U, (OFF29["boss"] + OFF29["acc"]) * U, (OFF29["boss"] + OFF29["acc"] + OFF29["corr"]) * U
+    # partitions (8 thick, square to the 31A wall); the accountant's door near the entrance
+    for t_, door_f in ((tb, None), (ta, OFF29["acc_door"]), (tc, None)):
+        w_ = width(t_ / U)
+        if door_f is None:
+            frame_box(A, ax, bx, t_ - 4, t_ + 4, 0, w_, 4, LEVEL, M + "tynk_bialy")
+        else:
+            dc = door_f * w_; dw = 50
+            frame_box(A, ax, bx, t_ - 4, t_ + 4, 0, dc - dw / 2, 4, LEVEL, M + "tynk_bialy")
+            frame_box(A, ax, bx, t_ - 4, t_ + 4, dc + dw / 2, w_, 4, LEVEL, M + "tynk_bialy")
+            frame_box(A, ax, bx, t_ - 4, t_ + 4, dc - dw / 2, dc + dw / 2, DOOR_H, LEVEL, M + "tynk_bialy")
+    # boss's office (big desk at the 31A wall, filing cabinet), accountant (smaller desk + cabinet)
+    desk_set(A, ax, bx, tb * 0.55, WALL, big=True)
+    frame_box(A, ax, bx, WALL + 4, WALL + 34, width(1.0) - WALL - 20, width(1.0) - WALL, 4, 64, M + "drewno")
+    desk_set(A, ax, bx, (tb + ta) / 2 - 8, WALL)
+    frame_box(A, ax, bx, ta - 30, ta - 6, WALL, WALL + 18, 4, 60, M + "drewno")
+    for (tm, col) in ((tb * 0.5, "1 0.95 0.85"), ((tb + ta) / 2, "1 0.95 0.85"), ((ta + tc) / 2, "1 0.9 0.7")):
+        c_ = (A[0] + ax[0] * tm + bx[0] * width(tm / U) / 2, A[1] + ax[1] * tm + bx[1] * width(tm / U) / 2)
+        light(c_[0], c_[1], LEVEL - 16, int(LIN * 0.8), col)
+    # spiral stairs in the corridor, against its north wall
+    half = min(52, width(tc / U) / 2 - WALL - 2)
+    cu = tc - 4 - half - 2; cv = width(cu / U) / 2
+    c = (A[0] + ax[0] * cu + bx[0] * cv, A[1] + ax[1] * cu + bx[1] * cv)
+    spiral_stairs_rot(c, half, ax, 4, top)
+    return c, half, ax
+
+def interior_bakery(p, top):
+    # east wall (courtyard) from S=(-5.1,10.1) to N=(-6.5,15.8); v = into the bakery (west)
+    S_, N_ = (-5.1 * U, 10.1 * U), (-6.5 * U, 15.8 * U)
+    L_ = math.dist(S_, N_); ax = ((N_[0] - S_[0]) / L_, (N_[1] - S_[1]) / L_); bx = (-ax[1], ax[0])
+    if bx[0] > 0: bx = (-bx[0], -bx[1])
+    o = S_
+    def B(u0, u1, v0, v1, z0, z1, tex, **kw):
+        q = [(o[0] + ax[0] * u + bx[0] * v, o[1] + ax[1] * u + bx[1] * v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+        if all(point_in(p, x_, y_) for x_, y_ in q): return W(prism(q, z0, z1, tex, **kw))
+        return False
+    # counter (lada) facing the entrance, bread on it, shelves with bread at the back wall, oven in the corner
+    B(40, 92, 56, 66, 4, 34, M + "drewno"); B(38, 94, 55, 67, 34, 37, M + "deski")        # counter (slim)
+    for k in range(4): B(44 + k * 12, 51 + k * 12, 58, 64, 37, 41, M + "kora")          # loaves on the counter
+    for z_ in (20, 40, 60):
+        B(30, 96, 110, 118, z_, z_ + 2, M + "drewno")                                    # shelves on the back wall
+        for k in range(6): B(33 + k * 11, 40 + k * 11, 111, 117, z_ + 2, z_ + 8, M + "kora")
+    B(30, 96, 117, 121, 4, 64, M + "drewno")                                               # shelf back
+    for (ou, ov) in ((112, 108), (108, 104), (104, 100), (112, 14)):                         # oven: north-west corner behind the shelves
+        if B(ou, ou + 22, ov, ov + 28, 4, 46, M + "cegla", top_t=M + "cegla_ciemna"):
+            B(ou + 4, ou + 18, ov + 14, ov + 28, 46, 70, M + "cegla_ciemna"); break
+    light(o[0] + ax[0] * 70 + bx[0] * 70, o[1] + ax[1] * 70 + bx[1] * 70, LEVEL - 16, int(LIN * 0.8), "1 0.9 0.75")
+    # sign above the entrance (outside, on the courtyard wall)
+    dc = None
+    for (xm, ym, w_, h_, lab_) in CUSTOM_DOORS:
+        if lab_ == "16G": dc = (xm * U - o[0]) * ax[0] + (ym * U - o[1]) * ax[1]
+    sw = 96; u0, u1 = dc - sw / 2, dc + sw / 2
+    ox, oy = -bx[0], -bx[1]                          # facing the courtyard
+    sa = (o[0] + ax[0] * u0 - bx[0] * 3, o[1] + ax[1] * u0 - bx[1] * 3); sb = (o[0] + ax[0] * u1 - bx[0] * 3, o[1] + ax[1] * u1 - bx[1] * 3)
+    if abs(oy) >= abs(ox):
+        x0, x1 = sorted((sa[0], sb[0]))
+        if oy > 0: x0, x1 = x1, x0
+        xs = (x1 - x0) / 256.0; xo = int(round(-x0 / xs))
+    else:
+        y0, y1 = sorted((sa[1], sb[1]))
+        if ox < 0: y0, y1 = y1, y0
+        xs = (y1 - y0) / 256.0; xo = int(round(-y0 / xs))
+    zb, zt = DOOR_H + 2, DOOR_H + 2 + sw / 4
+    ys = (zt - zb) / 64.0
+    OVERRIDES[:] = [(sa[0], sa[1], sb[0], sb[1], ox, oy, M + "szyld_piekarnia", xs, ys, xo, int(round(zt / ys)) % 64)]
+    W(prism([sa, sb, (sb[0] + bx[0] * 3, sb[1] + bx[1] * 3), (sa[0] + bx[0] * 3, sa[1] + bx[1] * 3)], zb, zt, M + "szyld_piekarnia"))
+    OVERRIDES.clear()
+
 building_spots = []
 door_pts = []
 home_spot = None
@@ -744,6 +913,13 @@ for bi, (t, p) in enumerate(polys):
         if is_club(p): score = math.hypot(fx - CLUB_YARD[0], fy - CLUB_YARD[1])   # door onto the courtyard
         if best is None or score < best[0]: best = (score, i, (fx, fy))
     door_edge = best[1] if best else None
+    replace_doors = any(near_c(p, c_) for c_ in REPLACE_DOORS)
+    if replace_doors:
+        door_edge = next((j for j in range(n) if custom_ops(p[j], p[(j + 1) % n], math.dist(p[j], p[(j + 1) % n]))), door_edge)
+        if door_edge is not None:
+            a_, b_ = p[door_edge], p[(door_edge + 1) % n]; L_ = math.dist(a_, b_)
+            hc_ = custom_ops(a_, b_, L_)[0][0]; ux_, uy_ = (b_[0] - a_[0]) / L_, (b_[1] - a_[1]) / L_
+            best = (0, door_edge, (a_[0] + ux_ * hc_ + uy_ * 48, a_[1] + uy_ * hc_ - ux_ * 48))
     if best: door_pts.append(best[2])
     OVERRIDES.clear()
     if t.get("addr:street") == "Gabriela Narutowicza" and t.get("addr:housenumber") in PHOTOS and door_edge is not None:
@@ -812,6 +988,14 @@ for bi, (t, p) in enumerate(polys):
             pb = (a[0] + ux * (s1 + ext1), a[1] + uy * (s1 + ext1))
             W(prism([pa, pb, (pb[0] + ix_ * WALL, pb[1] + iy_ * WALL), (pa[0] + ix_ * WALL, pa[1] + iy_ * WALL)],
                     z1, z2, facade))
+        if i != door_edge and not (passage and i == passage["edge"]) and custom_ops(a, b, L):
+            ops = sorted(custom_ops(a, b, L)); s0 = 0
+            for k, (hc, w, zb, zt, kind) in enumerate(ops):
+                wall(s0, hc - w / 2, 0, LEVEL, ext0=WALL if k == 0 else 0)
+                wall(hc - w / 2, hc + w / 2, zt, LEVEL)
+                s0 = hc + w / 2
+            wall(s0, L, 0, LEVEL, ext1=WALL)
+            continue
         if i == door_edge:
             num = t.get("addr:housenumber") if t.get("addr:street") == "Gabriela Narutowicza" else None
             # f = position from the left edge of the facade texture (west end for a south-facing wall)
@@ -819,10 +1003,14 @@ for bi, (t, p) in enumerate(polys):
             def pos(f): return f * L if left_is_a else (1 - f) * L
             if is_club(p):
                 ops = [(CLUB_DOOR_F * L, DOOR_W, 0, DOOR_H, "plain")]
+            elif replace_doors:
+                ops = custom_ops(a, b, L)
             elif num in OPENINGS:
                 ops = [(pos(f), w, zb, zt, kind) for (f, w, zb, zt, kind) in OPENINGS[num]]
             else:
                 ops = [(L / 2, DOOR_W, 0, DOOR_H, "plain")] + [(pos(f), DOOR_W, 0, DOOR_H, "plain") for f in EXTRA_DOORS.get(num, [])]
+            if not replace_doors and not is_club(p):
+                ops += [o_ for o_ in custom_ops(a, b, L) if all(abs(o_[0] - q_[0]) > (o_[1] + q_[1]) / 2 + 4 for q_ in ops)]
             ops.sort()
             s0 = 0
             for k, (hc, w, zb, zt, kind) in enumerate(ops):
@@ -866,7 +1054,26 @@ for bi, (t, p) in enumerate(polys):
     # floor + everything above the ground floor (solid mass with roof texture on top)
     solid_poly(p, 0, 4, T["deski"])
     shaft = None
-    if pitch_u <= FLAT_PITCH_M * U and top >= 2 * LEVEL and door_edge is not None and not is_club(p):
+    is29a = near_c(p, REPLACE_DOORS[0]); isbak = near_c(p, REPLACE_DOORS[1])
+    if is29a:
+        pitch_u = 0
+        CUR["poly"] = None
+        c29, h29, ax29 = interior_29a(p, top)
+        CUR["poly"] = p
+        bx29 = (-ax29[1], ax29[0])
+        hole29 = [(c29[0] + ax29[0] * su * h29 + bx29[0] * sv * h29, c29[1] + ax29[1] * su * h29 + bx29[1] * sv * h29) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        solid_poly_holed_poly(p, LEVEL, top, facade, roof, T["sufit"], hole29)
+        xs29 = [q[0] for q in hole29]; ys29 = [q[1] for q in hole29]
+        shaft = (min(xs29), min(ys29), max(xs29), max(ys29))
+        ux_, uy_, _, _ = _29a_frame()
+        rp = (A29[0] * U + ux_ * 3.0 * U - uy_ * 0 , A29[1] * U + uy_ * 3.0 * U)
+        cxx = sum(q[0] for q in p) / len(p); cyy = sum(q[1] for q in p) / len(p)
+        roof_spots.append(((rp[0] + cxx) / 2, (rp[1] + cyy) / 2, top))
+    if isbak:
+        CUR["poly"] = None; interior_bakery(p, top); CUR["poly"] = p
+    if is29a:
+        pass
+    elif pitch_u <= FLAT_PITCH_M * U and top >= 2 * LEVEL and door_edge is not None and not is_club(p):
         ip0 = interior_point(p)
         avoid = ([(ip0[0], ip0[1], 24)] if ip0 else []) + ([(best[2][0], best[2][1], 40)] if best else [])
         if passage:
@@ -878,7 +1085,9 @@ for bi, (t, p) in enumerate(polys):
             shaft = (sh_[0] - SHAFT, sh_[1] - SHAFT, sh_[0] + SHAFT, sh_[1] + SHAFT)
     if shaft and pitch_u:          # walkable terrace instead of the shallow pitched roof
         pitch_u = 0
-    if shaft:
+    if is29a:
+        pass
+    elif shaft:
         solid_poly_holed(p, LEVEL, top, facade, roof, T["sufit"], shaft)
         cx_s, cy_s = (shaft[0] + shaft[2]) / 2, (shaft[1] + shaft[3]) / 2
         CUR["poly"] = None
@@ -910,7 +1119,7 @@ for bi, (t, p) in enumerate(polys):
     elif rc in ("dachowka", "dachowka_br") and not lh:
         for part in convex_parts(p):
             if len(part) == 4: gable(part, top, roof)
-    ip = interior_point(p)
+    ip = interior_point(p) if not (is29a or isbak) else None      # custom interiors have their own lights
     if ip and min(dist_seg(ip[0], ip[1], p[i], p[(i + 1) % n]) for i in range(n)) < WALL + 40:
         ip = None
     if ip:
