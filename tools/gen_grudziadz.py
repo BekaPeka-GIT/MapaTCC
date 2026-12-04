@@ -30,7 +30,7 @@ T = dict(bruk=M + "bruk", chodnik=M + "chodnik", trawa=M + "trawa", kamien=M + "
          deski=M + "deski", lampa=M + "lampa", asfalt=M + "asfalt", liscie=M + "liscie", kora=M + "kora",
          lupek=M + "lupek", dach=M + "dachowka", szyba=M + "szyba", papa=M + "papa", papa_jasna=M + "papa_jasna",
          dachowka=M + "dachowka", dachowka_br=M + "dachowka_br", sky="e1u1/sky1")
-PASSAGES = {"29": (0.519, 49, 77), "27": (0.25, 49, 77)}   # gate passages through the building to the courtyard: (fraction, width, height)
+PASSAGES = {"29": (0.519, 49, 77), "27": (0.531, 49, 77)}   # gate passages through the building to the courtyard: (fraction, width, height)
 EXTRA_DOORS = {}   # extra entrances on the street facade (fraction of facade width from the left)
 # ground-floor layout taken from the ~1910 photo of nr 29 (bakery): (fraction from left, width, bottom z, top z, kind)
 OPENINGS = {"31": [(0.14, 75, 12, 70, "glass"), (0.37, 40, 0, 70, "plain"), (0.53, 48, 0, 74, "gate"),
@@ -39,7 +39,7 @@ OPENINGS = {"31": [(0.14, 75, 12, 70, "glass"), (0.37, 40, 0, 70, "plain"), (0.5
                    (0.685, 20, 22, 62, "glass"), (0.76, 20, 22, 62, "glass"), (0.84, 20, 22, 62, "glass"), (0.92, 20, 22, 62, "glass")],
             "35": [(0.15, 24, 22, 66, "glass"), (0.29, 24, 22, 66, "glass"), (0.50, 49, 8, 70, "glass"),
                    (0.72, 24, 22, 66, "glass"), (0.91, 44, 0, 70, "plain")],
-            "27": [(0.25, 49, 0, 77, "gate")],                                   # gate on the n27 photo
+            "27": [(0.531, 49, 0, 77, "gate")],                                  # gate in the middle (n27 texture)
             "29": [(0.113, 39, 22, 73, "glass"), (0.227, 40, 0, 70, "door"), (0.372, 37, 22, 73, "glass"),
                    (0.519, 49, 0, 77, "gate"), (0.660, 40, 0, 70, "door"), (0.856, 69, 20, 73, "glass")]}   # today's ground floor of nr 29
 PHOTOS = {"29": ("miasto/n29", 512, 368), "27": ("miasto/n27", 512, 368), "31": ("miasto/n31", 512, 416), "33": ("miasto/n33", 512, 416),
@@ -1142,6 +1142,13 @@ for bi, (t, p) in enumerate(polys):
         for part in convex_parts(p):
             if len(part) == 4: gable(part, top, roof)
     ip = interior_point(p) if not (is29a or isbak) else None      # custom interiors have their own lights
+    if ip and passage:                                             # keep the lamp and spawn clear of the gate passage
+        (gx_, gy_), (fux_, fuy_) = passage["g"], passage["u"]
+        s_ = (ip[0] - gx_) * fux_ + (ip[1] - gy_) * fuy_; need = passage["w"] / 2 + WALL + 48
+        if abs(s_) < need:
+            for sg in ((1 if s_ >= 0 else -1), (-1 if s_ >= 0 else 1)):
+                q_ = (ip[0] + fux_ * (sg * need - s_), ip[1] + fuy_ * (sg * need - s_))
+                if point_in(p, *q_): ip = q_; break
     if ip and min(dist_seg(ip[0], ip[1], p[i], p[(i + 1) % n]) for i in range(n)) < WALL + 40:
         ip = None
     if ip:

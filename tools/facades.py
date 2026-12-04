@@ -1,12 +1,12 @@
 """Hand-drawn (procedural) facades for Narutowicza 27, 31, 33 -> Quake 2 .wal (512x368).
 Texture rows: ground floor = bottom 88 px, each upper storey 88 px, top 104 px = attic/roof band."""
-import os, random, struct, sys
+import random, struct, sys
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 512, 368
 FLOOR = 88
-PAL = bytes.fromhex(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "pal.hex")).read().strip())
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "textures", "miasto")
+PAL = bytes.fromhex(open(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/map/pal.hex").read().strip())
+OUT = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/map/textures/miasto"
 
 def noise_layer(img, amt, seed, blur=1.2):
     rnd = random.Random(seed)
@@ -119,7 +119,7 @@ def finalize(img, name, seed, amt=0.07):
     offs, o = [], 100
     for b in mips: offs.append(o); o += len(b)
     open("%s/%s.wal" % (OUT, name), "wb").write(struct.pack("<32sII4I32sIII", ("miasto/" + name).encode(), W, H, *offs, b"", 0, 0, 0) + b"".join(mips))
-    p = Image.frombytes("P", (W, H), mips[0]); p.putpalette(PAL); p.convert("RGB").save(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "podglad"), "prev_%s.png" % name))
+    p = Image.frombytes("P", (W, H), mips[0]); p.putpalette(PAL); p.convert("RGB").save("/home/claude/map/prev_%s.png" % name)
 
 FL = [H - FLOOR, H - 2 * FLOOR, H - 3 * FLOOR]   # tops of ground, 1st, 2nd floor
 
@@ -132,19 +132,17 @@ def n27():
     cornice(d, 14, base, 10)
     axes = [40 + i * 72 for i in range(7)]
     for i, ax in enumerate(axes):
-        if i in (1, 5): door_arch(d, ax - 4, 40) if i == 1 else None
-        if i == 1: continue
-        window(d, ax, FL[0] + 22, 28, 50, frame=(225, 222, 212), arch=True)
+        if i == 3: door_arch(d, ax - 4, 40)                  # gate in the middle axis
+        else: window(d, ax, FL[0] + 22, 28, 50, frame=(225, 222, 212), arch=True)
         for f, (yy, ped) in enumerate(((FL[1] + 22, pediment_tri), (FL[2] + 22, pediment_arch))):
             window(d, ax, yy, 28, 52)
             (pediment_tri if (i % 2 == 0) == (f == 0) else pediment_arch)(d, ax, yy - 6, 28, base)
     for i, ax in enumerate(axes):
-        if i == 1: continue
         window(d, ax + 2, 36, 24, 40)
     for ax in (axes[3] - 40, axes[3] + 68):      # pilasters around the middle
         d.rectangle((ax, 24, ax + 8, FL[0] - 6), fill=shade(base, 1.08))
     for i, ax in enumerate(axes):
-        if i == 1: continue
+        if i == 3: continue
         d.rectangle((ax - 2, FL[0] + 4, ax + 30, FL[0] + 18), fill=shade(base, 0.92))
     finalize(img, "n27", 27)
 
