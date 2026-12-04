@@ -1,0 +1,1125 @@
+{
+"26.1,-102.4": {
+"ground": 24.19,
+"eave": 6.4,
+"ridge": 7.8,
+"median": 6.66,
+"n": 6066,
+"addr": "Stefana Czarnieckiego 5",
+"levels": "1",
+"b": "school"
+},
+"25.1,-84.6": {
+"ground": 24.22,
+"eave": 5.37,
+"ridge": 8.92,
+"median": 6.83,
+"n": 4354,
+"addr": "Stefana Czarnieckiego 3",
+"levels": "1",
+"b": "school"
+},
+"73.0,-48.1": {
+"ground": 24.01,
+"eave": 9.09,
+"ridge": 13.71,
+"median": 10.18,
+"n": 3248,
+"addr": "Generała Józefa Hallera 32",
+"levels": "2",
+"b": "school"
+},
+"38.6,-32.9": {
+"ground": 23.8,
+"eave": 17.54,
+"ridge": 23.44,
+"median": 20.02,
+"n": 12870,
+"addr": "Generała Józefa Hallera 31",
+"levels": "4",
+"b": "school"
+},
+"49.4,-59.2": {
+"ground": 24.29,
+"eave": 4.03,
+"ridge": 6.04,
+"median": 3.75,
+"n": 3845,
+"addr": "",
+"levels": "1",
+"b": "outbuilding"
+},
+"-124.3,-119.8": {
+"ground": 24.18,
+"eave": 13.13,
+"ridge": 17.64,
+"median": 13.17,
+"n": 1624,
+"addr": "Alfonsa Hoffmanna 1-7",
+"levels": "4",
+"b": "school"
+},
+"-68.4,-8.0": {
+"ground": 24.03,
+"eave": 12.03,
+"ridge": 13.04,
+"median": 12.37,
+"n": 3941,
+"addr": "Gabriela Narutowicza 23",
+"levels": null,
+"b": "yes"
+},
+"-48.8,-3.7": {
+"ground": 23.91,
+"eave": 12.28,
+"ridge": 13.95,
+"median": 12.72,
+"n": 4007,
+"addr": "Gabriela Narutowicza 25",
+"levels": null,
+"b": "yes"
+},
+"-29.2,0.2": {
+"ground": 23.87,
+"eave": 12.56,
+"ridge": 13.97,
+"median": 13.02,
+"n": 4053,
+"addr": "Gabriela Narutowicza 27",
+"levels": "3",
+"b": "apartments"
+},
+"-81.9,-41.5": {
+"ground": 24.14,
+"eave": 16.02,
+"ridge": 16.73,
+"median": 16.01,
+"n": 3489,
+"addr": "Gabriela Narutowicza 18",
+"levels": null,
+"b": "apartments"
+},
+"-72.7,-8.8": {
+"ground": 24.24,
+"eave": 11.77,
+"ridge": 12.53,
+"median": 12.02,
+"n": 4470,
+"addr": "Gabriela Narutowicza 21",
+"levels": null,
+"b": "yes"
+},
+"-9.6,3.7": {
+"ground": 23.81,
+"eave": 12.15,
+"ridge": 13.19,
+"median": 12.44,
+"n": 3287,
+"addr": "Gabriela Narutowicza 29",
+"levels": "3",
+"b": "apartments"
+},
+"-15.4,-54.4": {
+"ground": 23.81,
+"eave": 15.8,
+"ridge": 17.81,
+"median": 16.21,
+"n": 5173,
+"addr": "Stefana Czarnieckiego 4",
+"levels": null,
+"b": "apartments"
+},
+"-25.2,-30.1": {
+"ground": 23.79,
+"eave": 14.41,
+"ridge": 18.03,
+"median": 15.55,
+"n": 1822,
+"addr": "Gabriela Narutowicza 24",
+"levels": null,
+"b": "yes"
+},
+"-23.4,-78.1": {
+"ground": 24.02,
+"eave": 15.88,
+"ridge": 18.77,
+"median": 17.86,
+"n": 9220,
+"addr": "Stefana Czarnieckiego 6",
+"levels": "4",
+"b": "apartments"
+},
+"6.9,7.1": {
+"ground": 23.76,
+"eave": 12.55,
+"ridge": 13.75,
+"median": 12.82,
+"n": 3127,
+"addr": "Gabriela Narutowicza 31",
+"levels": "3",
+"b": "apartments"
+},
+"23.2,10.4": {
+"ground": 23.83,
+"eave": 12.29,
+"ridge": 13.04,
+"median": 12.38,
+"n": 1184,
+"addr": "Gabriela Narutowicza 33A",
+"levels": null,
+"b": "yes"
+},
+"-44.7,-34.0": {
+"ground": 23.86,
+"eave": 15.87,
+"ridge": 17.95,
+"median": 16.73,
+"n": 4516,
+"addr": "Gabriela Narutowicza 22",
+"levels": null,
+"b": "yes"
+},
+"-54.3,-36.0": {
+"ground": 23.96,
+"eave": 15.84,
+"ridge": 17.69,
+"median": 16.66,
+"n": 4493,
+"addr": "Gabriela Narutowicza 20",
+"levels": null,
+"b": "yes"
+},
+"40.2,14.3": {
+"ground": 23.86,
+"eave": 16.58,
+"ridge": 20.35,
+"median": 18.07,
+"n": 4087,
+"addr": "Gabriela Narutowicza 35",
+"levels": "4",
+"b": "apartments"
+},
+"-99.5,-45.4": {
+"ground": 24.25,
+"eave": 12.89,
+"ridge": 14.44,
+"median": 12.97,
+"n": 6857,
+"addr": "Gabriela Narutowicza 16",
+"levels": "4",
+"b": "apartments"
+},
+"2.8,90.5": {
+"ground": 24.03,
+"eave": 10.18,
+"ridge": 16.11,
+"median": 12.24,
+"n": 12426,
+"addr": "Generała Józefa Hallera 26",
+"levels": null,
+"b": "yes"
+},
+"14.7,65.7": {
+"ground": 24.02,
+"eave": 11.06,
+"ridge": 15.99,
+"median": 12.72,
+"n": 8778,
+"addr": "Generała Józefa Hallera 27",
+"levels": null,
+"b": "yes"
+},
+"-30.7,-73.4": {
+"ground": 23.69,
+"eave": 3.3,
+"ridge": 3.47,
+"median": 3.3,
+"n": 117,
+"addr": "Alfonsa Hoffmanna 2B",
+"levels": null,
+"b": "yes"
+},
+"-48.8,-67.2": {
+"ground": 23.95,
+"eave": 6.43,
+"ridge": 6.9,
+"median": 6.37,
+"n": 1987,
+"addr": "Alfonsa Hoffmanna 6B",
+"levels": null,
+"b": "yes"
+},
+"-121.6,-62.1": {
+"ground": 24.35,
+"eave": 7.14,
+"ridge": 8.03,
+"median": 7.38,
+"n": 2930,
+"addr": "Gabriela Narutowicza 14",
+"levels": null,
+"b": "yes"
+},
+"-145.6,-60.3": {
+"ground": 24.36,
+"eave": 11.32,
+"ridge": 13.42,
+"median": 11.95,
+"n": 1990,
+"addr": "Gabriela Narutowicza 12",
+"levels": null,
+"b": "yes"
+},
+"-69.7,-92.5": {
+"ground": 24.2,
+"eave": 2.9,
+"ridge": 3.07,
+"median": 2.88,
+"n": 2406,
+"addr": "",
+"levels": null,
+"b": "garages"
+},
+"-110.6,-76.6": {
+"ground": 24.48,
+"eave": 2.77,
+"ridge": 2.95,
+"median": 2.77,
+"n": 321,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-102.0,-93.5": {
+"ground": 24.25,
+"eave": 2.81,
+"ridge": 3.04,
+"median": 2.86,
+"n": 2261,
+"addr": "",
+"levels": null,
+"b": "garages"
+},
+"-55.4,-63.0": {
+"ground": 24.12,
+"eave": 5.94,
+"ridge": 7.02,
+"median": 5.95,
+"n": 2753,
+"addr": "Stefana Czarnieckiego 6A",
+"levels": null,
+"b": "yes"
+},
+"-39.9,-57.5": {
+"ground": 23.88,
+"eave": 5.94,
+"ridge": 6.57,
+"median": 6.09,
+"n": 1871,
+"addr": "Stefana Czarnieckiego 2B/2C",
+"levels": null,
+"b": "yes"
+},
+"-126.5,5.7": {
+"ground": 24.61,
+"eave": 12.57,
+"ridge": 15.01,
+"median": 14.17,
+"n": 3167,
+"addr": "Gabriela Narutowicza 15C",
+"levels": null,
+"b": "yes"
+},
+"-1.3,35.9": {
+"ground": 23.97,
+"eave": 5.93,
+"ridge": 13.49,
+"median": 4.95,
+"n": 1267,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-12.1,15.5": {
+"ground": 23.99,
+"eave": 4.14,
+"ridge": 4.54,
+"median": 4.14,
+"n": 624,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-92.1,-25.0": {
+"ground": 24.39,
+"eave": 8.33,
+"ridge": 11.95,
+"median": 9.0,
+"n": 2718,
+"addr": "Gabriela Narutowicza 19",
+"levels": null,
+"b": "yes"
+},
+"-140.7,-23.7": {
+"ground": 24.46,
+"eave": 7.35,
+"ridge": 13.28,
+"median": 7.35,
+"n": 97,
+"addr": "Gabriela Narutowicza 15A",
+"levels": null,
+"b": "yes"
+},
+"-108.0,-28.3": {
+"ground": 24.43,
+"eave": 7.96,
+"ridge": 9.97,
+"median": 8.76,
+"n": 2686,
+"addr": "Gabriela Narutowicza 17",
+"levels": null,
+"b": "yes"
+},
+"-39.1,46.5": {
+"ground": 23.93,
+"eave": 4.07,
+"ridge": 6.87,
+"median": 4.0,
+"n": 2849,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-33.4,47.6": {
+"ground": 23.95,
+"eave": 3.31,
+"ridge": 6.33,
+"median": 3.18,
+"n": 3047,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-132.0,-5.6": {
+"ground": 24.71,
+"eave": 11.69,
+"ridge": 14.57,
+"median": 11.54,
+"n": 698,
+"addr": "Gabriela Narutowicza 13C",
+"levels": null,
+"b": "yes"
+},
+"-54.7,25.8": {
+"ground": 24.03,
+"eave": 2.17,
+"ridge": 2.86,
+"median": 2.17,
+"n": 613,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-69.8,23.2": {
+"ground": 23.94,
+"eave": 4.55,
+"ridge": 4.89,
+"median": 4.58,
+"n": 577,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"0.1,10.8": {
+"ground": 23.93,
+"eave": 9.05,
+"ridge": 9.61,
+"median": 9.13,
+"n": 2941,
+"addr": "Gabriela Narutowicza 29A",
+"levels": null,
+"b": "yes"
+},
+"-35.0,27.4": {
+"ground": 24.01,
+"eave": 10.42,
+"ridge": 11.09,
+"median": 10.53,
+"n": 2391,
+"addr": "Gabriela Narutowicza 25A",
+"levels": null,
+"b": "yes"
+},
+"-35.7,30.2": {
+"ground": 23.98,
+"eave": 6.52,
+"ridge": 7.41,
+"median": 6.63,
+"n": 3001,
+"addr": "Gabriela Narutowicza 27B",
+"levels": null,
+"b": "yes"
+},
+"-24.4,6.7": {
+"ground": 23.97,
+"eave": 10.17,
+"ridge": 11.18,
+"median": 10.41,
+"n": 2645,
+"addr": "Gabriela Narutowicza 27A",
+"levels": null,
+"b": "yes"
+},
+"-18.9,19.9": {
+"ground": 23.87,
+"eave": 5.51,
+"ridge": 6.24,
+"median": 5.59,
+"n": 5489,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"25.6,-84.4": {
+"ground": 24.28,
+"eave": 3.29,
+"ridge": 4.11,
+"median": 3.28,
+"n": 1481,
+"addr": "",
+"levels": "1",
+"b": "outbuilding"
+},
+"68.2,-72.4": {
+"ground": 24.31,
+"eave": 5.35,
+"ridge": 6.14,
+"median": 5.4,
+"n": 3360,
+"addr": "",
+"levels": "1",
+"b": "outbuilding"
+},
+"57.5,-100.6": {
+"ground": 24.33,
+"eave": 6.09,
+"ridge": 6.7,
+"median": 6.34,
+"n": 5484,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"35.8,-107.3": {
+"ground": 24.3,
+"eave": 4.7,
+"ridge": 5.99,
+"median": 4.81,
+"n": 5456,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-131.7,-111.5": {
+"ground": 24.31,
+"eave": 3.98,
+"ridge": 13.54,
+"median": 3.7,
+"n": 1040,
+"addr": "",
+"levels": null,
+"b": "school"
+},
+"-10.0,-35.8": {
+"ground": 23.77,
+"eave": 15.86,
+"ridge": 17.88,
+"median": 16.28,
+"n": 3787,
+"addr": "Gabriela Narutowicza 24",
+"levels": null,
+"b": "apartments"
+},
+"-13.1,-35.1": {
+"ground": 23.81,
+"eave": 14.4,
+"ridge": 16.47,
+"median": 14.64,
+"n": 303,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-108.8,-55.5": {
+"ground": 24.37,
+"eave": 2.39,
+"ridge": 13.38,
+"median": 2.38,
+"n": 272,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-116.5,-93.0": {
+"ground": 24.43,
+"eave": 2.8,
+"ridge": 2.98,
+"median": 2.79,
+"n": 360,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-129.9,-65.4": {
+"ground": 24.52,
+"eave": 3.51,
+"ridge": 8.35,
+"median": 3.45,
+"n": 405,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"28.7,-27.8": null,
+"-68.8,-57.8": {
+"ground": 24.15,
+"eave": 1.67,
+"ridge": 6.33,
+"median": 1.65,
+"n": 230,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-106.3,-48.5": {
+"ground": 24.33,
+"eave": 2.31,
+"ridge": 14.15,
+"median": 2.31,
+"n": 265,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-109.8,-58.5": {
+"ground": 24.42,
+"eave": 2.38,
+"ridge": 13.32,
+"median": 2.36,
+"n": 273,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-114.2,-86.5": {
+"ground": 24.45,
+"eave": 2.74,
+"ridge": 2.97,
+"median": 2.74,
+"n": 312,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"26.7,-27.2": null,
+"-115.3,-89.7": {
+"ground": 24.45,
+"eave": 2.78,
+"ridge": 2.96,
+"median": 2.78,
+"n": 310,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-113.0,-83.2": {
+"ground": 24.46,
+"eave": 2.77,
+"ridge": 2.94,
+"median": 2.77,
+"n": 324,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-107.7,-52.4": {
+"ground": 24.34,
+"eave": 2.25,
+"ridge": 13.42,
+"median": 2.25,
+"n": 273,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-111.8,-79.9": {
+"ground": 24.47,
+"eave": 2.75,
+"ridge": 2.96,
+"median": 2.76,
+"n": 340,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"28.2,-33.4": {
+"ground": 23.92,
+"eave": 2.23,
+"ridge": 2.33,
+"median": 2.23,
+"n": 56,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"24.8,-33.5": {
+"ground": 23.84,
+"eave": 3.09,
+"ridge": 3.15,
+"median": 3.08,
+"n": 203,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-111.4,-65.9": {
+"ground": 24.34,
+"eave": 3.08,
+"ridge": 13.37,
+"median": 3.05,
+"n": 1773,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"17.3,31.6": {
+"ground": 23.98,
+"eave": 4.4,
+"ridge": 13.29,
+"median": 4.34,
+"n": 1564,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"16.5,33.7": {
+"ground": 23.99,
+"eave": 7.32,
+"ridge": 16.95,
+"median": 7.16,
+"n": 1296,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"14.4,27.1": {
+"ground": 23.99,
+"eave": 9.52,
+"ridge": 14.24,
+"median": 9.4,
+"n": 750,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-105.9,21.4": {
+"ground": 24.58,
+"eave": 2.51,
+"ridge": 4.82,
+"median": 2.48,
+"n": 1813,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-146.5,-0.9": null,
+"-128.7,12.3": {
+"ground": 24.73,
+"eave": 3.91,
+"ridge": 14.64,
+"median": 3.81,
+"n": 1164,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-128.6,-11.2": {
+"ground": 24.6,
+"eave": 8.68,
+"ridge": 12.38,
+"median": 8.86,
+"n": 1381,
+"addr": "Gabriela Narutowicza 15B",
+"levels": null,
+"b": "yes"
+},
+"-135.3,-22.5": {
+"ground": 24.45,
+"eave": 13.24,
+"ridge": 15.53,
+"median": 14.28,
+"n": 1201,
+"addr": "Gabriela Narutowicza 15",
+"levels": null,
+"b": "yes"
+},
+"-118.8,-12.5": {
+"ground": 24.61,
+"eave": 2.95,
+"ridge": 3.31,
+"median": 2.96,
+"n": 252,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-113.1,-5.4": {
+"ground": 24.63,
+"eave": 2.54,
+"ridge": 2.62,
+"median": 2.54,
+"n": 56,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-114.2,-0.7": {
+"ground": 24.62,
+"eave": 2.56,
+"ridge": 2.65,
+"median": 2.56,
+"n": 145,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-111.7,-1.5": {
+"ground": 24.62,
+"eave": 2.51,
+"ridge": 2.74,
+"median": 2.51,
+"n": 107,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-106.6,5.1": {
+"ground": 24.6,
+"eave": 3.08,
+"ridge": 3.89,
+"median": 3.05,
+"n": 254,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-103.9,-2.0": {
+"ground": 24.58,
+"eave": 3.4,
+"ridge": 3.96,
+"median": 3.31,
+"n": 427,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-48.7,24.1": {
+"ground": 24.04,
+"eave": 2.26,
+"ridge": 10.17,
+"median": 2.25,
+"n": 914,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-52.3,11.9": {
+"ground": 23.96,
+"eave": 2.17,
+"ridge": 2.37,
+"median": 2.17,
+"n": 281,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-58.4,13.9": {
+"ground": 23.98,
+"eave": 2.19,
+"ridge": 2.36,
+"median": 2.19,
+"n": 250,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-53.5,18.6": {
+"ground": 24.0,
+"eave": 2.14,
+"ridge": 2.5,
+"median": 2.14,
+"n": 333,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-59.7,21.3": {
+"ground": 24.0,
+"eave": 2.17,
+"ridge": 2.86,
+"median": 2.17,
+"n": 501,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-69.7,-1.0": {
+"ground": 24.01,
+"eave": 4.57,
+"ridge": 11.97,
+"median": 4.49,
+"n": 439,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-69.9,0.4": {
+"ground": 24.08,
+"eave": 2.69,
+"ridge": 4.68,
+"median": 2.69,
+"n": 92,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-70.9,4.8": {
+"ground": 24.02,
+"eave": 2.45,
+"ridge": 2.72,
+"median": 2.46,
+"n": 271,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-71.6,8.5": {
+"ground": 23.99,
+"eave": 2.46,
+"ridge": 2.74,
+"median": 2.47,
+"n": 228,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-72.4,12.2": {
+"ground": 24.0,
+"eave": 2.47,
+"ridge": 2.72,
+"median": 2.47,
+"n": 264,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-68.2,15.7": {
+"ground": 23.95,
+"eave": 2.52,
+"ridge": 4.91,
+"median": 2.52,
+"n": 191,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-73.5,17.6": {
+"ground": 23.95,
+"eave": 3.09,
+"ridge": 5.8,
+"median": 3.11,
+"n": 213,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-30.4,5.5": {
+"ground": 23.97,
+"eave": 2.46,
+"ridge": 2.67,
+"median": 2.46,
+"n": 150,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-35.0,27.1": {
+"ground": 24.04,
+"eave": 5.85,
+"ridge": 10.77,
+"median": 5.85,
+"n": 380,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-7.4,15.6": {
+"ground": 23.94,
+"eave": 4.04,
+"ridge": 4.66,
+"median": 4.02,
+"n": 2563,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-5.1,10.1": {
+"ground": 23.88,
+"eave": 4.13,
+"ridge": 12.5,
+"median": 3.96,
+"n": 490,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-11.0,10.2": {
+"ground": 23.95,
+"eave": 3.9,
+"ridge": 4.44,
+"median": 3.9,
+"n": 524,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-17.6,14.2": {
+"ground": 23.97,
+"eave": 3.14,
+"ridge": 3.51,
+"median": 3.14,
+"n": 488,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-7.0,56.6": {
+"ground": 23.86,
+"eave": 2.57,
+"ridge": 7.19,
+"median": 2.55,
+"n": 804,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-2.1,38.9": {
+"ground": 23.98,
+"eave": 1.16,
+"ridge": 5.86,
+"median": 1.16,
+"n": 211,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"-5.5,30.9": {
+"ground": 23.96,
+"eave": 3.36,
+"ridge": 9.08,
+"median": 3.31,
+"n": 1263,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"6.8,7.5": {
+"ground": 23.9,
+"eave": 12.28,
+"ridge": 13.12,
+"median": 12.41,
+"n": 3026,
+"addr": "Gabriela Narutowicza 31A",
+"levels": null,
+"b": "yes"
+},
+"22.7,21.6": {
+"ground": 23.99,
+"eave": 2.75,
+"ridge": 2.79,
+"median": 2.75,
+"n": 234,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"24.6,26.5": {
+"ground": 23.99,
+"eave": 2.7,
+"ridge": 2.74,
+"median": 2.7,
+"n": 383,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"27.8,27.9": {
+"ground": 23.98,
+"eave": 2.26,
+"ridge": 2.52,
+"median": 2.27,
+"n": 491,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"30.7,28.5": {
+"ground": 23.97,
+"eave": 2.1,
+"ridge": 2.25,
+"median": 2.1,
+"n": 467,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"33.6,29.1": {
+"ground": 23.98,
+"eave": 2.13,
+"ridge": 2.24,
+"median": 2.13,
+"n": 483,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"34.7,24.0": {
+"ground": 23.98,
+"eave": 2.15,
+"ridge": 2.27,
+"median": 2.15,
+"n": 465,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"36.1,21.0": {
+"ground": 23.97,
+"eave": 2.32,
+"ridge": 4.07,
+"median": 2.32,
+"n": 246,
+"addr": "",
+"levels": null,
+"b": "yes"
+},
+"46.2,16.1": {
+"ground": 23.92,
+"eave": 12.4,
+"ridge": 18.84,
+"median": 14.29,
+"n": 3208,
+"addr": "Generała Józefa Hallera 30",
+"levels": null,
+"b": "yes"
+}
+}

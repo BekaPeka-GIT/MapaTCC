@@ -1,0 +1,19 @@
+# game data / tools you must not redistribute
+*.pak
+*.sin
+tools/pal.hex
+# not for publishing (private-use photo, aerial screenshots)
+textures/miasto/n29.wal
+textures/miasto/n29.swl
+data/aerial.json
+*.jpg
+photos/
+# build output
+*.bsp
+*.prt
+*.lin
+*.log
+podglad/
+__pycache__/
+obszar.npz
+lidar/
