@@ -30,7 +30,7 @@ T = dict(bruk=M + "bruk", chodnik=M + "chodnik", trawa=M + "trawa", kamien=M + "
          deski=M + "deski", lampa=M + "lampa", asfalt=M + "asfalt", liscie=M + "liscie", kora=M + "kora",
          lupek=M + "lupek", dach=M + "dachowka", szyba=M + "szyba", papa=M + "papa", papa_jasna=M + "papa_jasna",
          dachowka=M + "dachowka", dachowka_br=M + "dachowka_br", sky="e1u1/sky1")
-PASSAGES = {"29": (0.519, 49, 77)}   # gate passages through the building to the courtyard: (fraction, width, height)
+PASSAGES = {"29": (0.519, 49, 77), "27": (0.25, 49, 77)}   # gate passages through the building to the courtyard: (fraction, width, height)
 EXTRA_DOORS = {}   # extra entrances on the street facade (fraction of facade width from the left)
 # ground-floor layout taken from the ~1910 photo of nr 29 (bakery): (fraction from left, width, bottom z, top z, kind)
 OPENINGS = {"31": [(0.14, 75, 12, 70, "glass"), (0.37, 40, 0, 70, "plain"), (0.53, 48, 0, 74, "gate"),
@@ -39,6 +39,7 @@ OPENINGS = {"31": [(0.14, 75, 12, 70, "glass"), (0.37, 40, 0, 70, "plain"), (0.5
                    (0.685, 20, 22, 62, "glass"), (0.76, 20, 22, 62, "glass"), (0.84, 20, 22, 62, "glass"), (0.92, 20, 22, 62, "glass")],
             "35": [(0.15, 24, 22, 66, "glass"), (0.29, 24, 22, 66, "glass"), (0.50, 49, 8, 70, "glass"),
                    (0.72, 24, 22, 66, "glass"), (0.91, 44, 0, 70, "plain")],
+            "27": [(0.25, 49, 0, 77, "gate")],                                   # gate on the n27 photo
             "29": [(0.113, 39, 22, 73, "glass"), (0.227, 40, 0, 70, "door"), (0.372, 37, 22, 73, "glass"),
                    (0.519, 49, 0, 77, "gate"), (0.660, 40, 0, 70, "door"), (0.856, 69, 20, 73, "glass")]}   # today's ground floor of nr 29
 PHOTOS = {"29": ("miasto/n29", 512, 368), "27": ("miasto/n27", 512, 368), "31": ("miasto/n31", 512, 416), "33": ("miasto/n33", 512, 416),
@@ -786,6 +787,26 @@ def desk_set(o, ax, bx, u, v, big=False):
     frame_box(o, ax, bx, u - 6, u + 6, v + dd + 6, v + dd + 18, 14, 17, M + "kontener_n")
     frame_box(o, ax, bx, u - 6, u + 6, v + dd + 18, v + dd + 21, 17, 34, M + "kontener_n")
 
+def armchair(o, ax, bx, u, v, face):
+    """armchair 22x22 centred at (u, v); face = +1 back at larger v (faces -v), -1 back at smaller v"""
+    t_ = M + "kontener_c"
+    frame_box(o, ax, bx, u - 11, u + 11, v - 11, v + 11, 4, 14, t_)                     # seat
+    bv = (v + 7, v + 11) if face > 0 else (v - 11, v - 7)
+    frame_box(o, ax, bx, u - 11, u + 11, bv[0], bv[1], 14, 32, t_)                       # back rest
+    for su in (-1, 1):
+        frame_box(o, ax, bx, u + su * 11 - (4 if su > 0 else 0), u + su * 11 + (0 if su > 0 else 4), v - 11, v + 11, 14, 21, t_)   # arms
+
+def boss_office(o, ax, bx):
+    """boss's office: no computer; desk facing the room, her chair behind it, two armchairs for visitors"""
+    u0, u1, v0, v1 = 22, 82, 38, 62
+    frame_box(o, ax, bx, u0, u1, v0, v1, 23, 27, M + "drewno")                            # desk top
+    frame_box(o, ax, bx, u0, u1, v1 - 4, v1, 4, 23, M + "drewno")                         # front panel (visitors' side)
+    frame_box(o, ax, bx, u0, u0 + 4, v0, v1, 4, 23, M + "drewno")
+    frame_box(o, ax, bx, u1 - 4, u1, v0, v1, 4, 23, M + "drewno")
+    for k in range(3): frame_box(o, ax, bx, u0 + 10 + k * 3, u0 + 30 + k * 3, v0 + 8, v0 + 22, 27 + k, 28 + k, M + "papa_jasna")   # papers
+    armchair(o, ax, bx, 52, WALL + 12, -1)                                                  # her chair, between wall and desk
+    armchair(o, ax, bx, 38, v1 + 22, +1); armchair(o, ax, bx, 66, v1 + 22, +1)             # visitors, facing the desk
+
 def interior_29a(p, top):
     ux_, uy_, nx_, ny_ = _29a_frame(); ax = (ux_, uy_); bx = (nx_, ny_)
     A = (A29[0] * U, A29[1] * U)
@@ -802,7 +823,7 @@ def interior_29a(p, top):
             frame_box(A, ax, bx, t_ - 4, t_ + 4, dc + dw / 2, w_, 4, LEVEL, M + "tynk_bialy")
             frame_box(A, ax, bx, t_ - 4, t_ + 4, dc - dw / 2, dc + dw / 2, DOOR_H, LEVEL, M + "tynk_bialy")
     # boss's office (big desk at the 31A wall, filing cabinet), accountant (smaller desk + cabinet)
-    desk_set(A, ax, bx, tb * 0.55, WALL, big=True)
+    boss_office(A, ax, bx)
     frame_box(A, ax, bx, WALL + 4, WALL + 34, width(1.0) - WALL - 20, width(1.0) - WALL, 4, 64, M + "drewno")
     desk_set(A, ax, bx, (tb + ta) / 2 - 8, WALL)
     frame_box(A, ax, bx, ta - 30, ta - 6, WALL, WALL + 18, 4, 60, M + "drewno")
@@ -872,6 +893,7 @@ for bi, (t, p) in enumerate(polys):
     top = max(lv * LEVEL + (16 if "roof:levels" in t else 0), LEVEL + 16)
     area_m2_ = abs(area2(p)) / 2 / (U * U)
     st_ = style_of(t, area_m2_)
+    if t.get("addr:housenumber") == "29A" or is_club(p): st_ = "A"     # rear wing 29A and the TCC club look like the nr 29 tenement
     attic_ = "roof:levels" in t
     lh = LIDAR.get(t.get("_key"))
     pitch_u = 0
