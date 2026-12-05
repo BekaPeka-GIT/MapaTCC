@@ -600,6 +600,8 @@ def partition_wall(p, c_m, side="middle"):
     for sg in (-1, 1):                                   # a lamp on each side of the new wall
         light(cx + ax[0] * sg * 60, cy + ax[1] * sg * 60, LEVEL - 20, int(LIN * 0.7), "1 0.92 0.75")
 
+# small buildings turned into a walk-through gateway (Bart's edit in QuArK, 2026-12-05): building south of ul. Narutowicza
+GATE_BUILDINGS = {"-13.1,-35.1"}
 CUSTOM_DOORS = [
     # (x, y, width, height, label)
     (None, None, 52, DOOR_H, "12H"),            # 29A entrance (computed below from the 29A layout)
@@ -1032,11 +1034,17 @@ for bi, (t, p) in enumerate(polys):
         if hit:
             passage = dict(edge=hit[1], s=hit[2], w=pw, h=ph, depth=hit[0], g=(gx, gy), u=(fux, fuy), nrm=(nx_, ny_))
     # walls of the ground floor
+    gate_b = t.get("_key") in GATE_BUILDINGS                 # walk-through gateway: only the long side walls on the ground floor
+    if gate_b:
+        e_ = max(range(n), key=lambda i: math.dist(p[i], p[(i + 1) % n])); Le_ = math.dist(p[e_], p[(e_ + 1) % n])
+        gax, gay = (p[(e_ + 1) % n][0] - p[e_][0]) / Le_, (p[(e_ + 1) % n][1] - p[e_][1]) / Le_
+        door_edge = None
     for i in range(n):
         a, b = p[i], p[(i + 1) % n]
         L = math.hypot(b[0] - a[0], b[1] - a[1])
         if L < 2: continue
         ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        if gate_b and abs(ux * gax + uy * gay) < 0.5: continue   # open ends of the gateway
         ix_, iy_ = -uy, ux                   # inward normal
         def wall(s0, s1, z1, z2, ext0=0, ext1=0):
             pa = (a[0] + ux * (s0 - ext0), a[1] + uy * (s0 - ext0))
@@ -1112,7 +1120,7 @@ for bi, (t, p) in enumerate(polys):
         boxp(mx_ - 10, my_ - 10, LEVEL - 4, mx_ + 10, my_ + 10, LEVEL, T["lampa"], flags=1, value=LLAMP)
         light(mx_, my_, LEVEL - 20, int(LIN * 0.7), "1 0.9 0.7")
     # floor + everything above the ground floor (solid mass with roof texture on top)
-    solid_poly(p, 0, 4, T["deski"])
+    if not gate_b: solid_poly(p, 0, 4, T["deski"])            # a gateway keeps the street / yard surface
     shaft = None
     is29a = near_c(p, REPLACE_DOORS[0]); isbak = near_c(p, REPLACE_DOORS[1])
     if is29a:
