@@ -14,6 +14,9 @@ AERIAL = json.load(open(os.environ.get("GL_AERIAL", os.path.join(os.path.dirname
     if os.path.exists(os.environ.get("GL_AERIAL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aerial.json"))) else {"roofs": {}, "trees": []}
 _LP = os.environ.get("GL_LIDAR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "lidar_h.json"))
 LIDAR = json.load(open(_LP, encoding="utf-8")) if os.path.exists(_LP) else {}
+# the gateway building south of ul. Narutowicza: raise it to its eastern neighbour (16 m, flat roof) so the neighbour's
+# thin north-west corner does not stick out above it as a "fin"
+if "-13.1,-35.1" in LIDAR: LIDAR["-13.1,-35.1"].update(eave=16.0, ridge=16.0)
 U = 25.0                 # units per metre (real 32 -> streets ~22% tighter for gameplay)
 HALF = 100.0             # map half size in metres (200 x 200 m)
 LIM = HALF * U           # 3840 units
@@ -287,6 +290,7 @@ def gable(q, z0, tex, rh=None):
     if math.dist(A, B) + math.dist(C, D) < math.dist(B, C) + math.dist(D, A):
         A, B, C, D = B, C, D, A
     short = min(math.dist(B, C), math.dist(D, A))
+    if short < 40: return                          # sliver part of an outline jog: a gable there would stick out like a fin
     rh = int(max(24, min(short * 0.35, 3.0 * U))) if rh is None else int(max(16, min(rh, short * 0.8)))
     E = (int(round((D[0] + A[0]) / 2)), int(round((D[1] + A[1]) / 2)), z0 + rh)
     F = (int(round((B[0] + C[0]) / 2)), int(round((B[1] + C[1]) / 2)), z0 + rh)
