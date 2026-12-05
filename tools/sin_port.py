@@ -83,6 +83,7 @@ ENT = {"weapon_machinegun": "weapon_assaultrifle", "weapon_supershotgun": "weapo
 # Quake 2 soldiers -> SiN thugs (the .def sets the actor class, weapon and health); "Lulek" enemies
 MONSTERS = {"monster_soldier": ("monster_thug_shotgun", "thug_shtg.def"), "monster_soldier_light": ("monster_thug_magnum", "thug_mag.def"),
             "monster_soldier_ss": ("monster_thug_assaultrifle", "thug_ass.def")}
+SOUNDTRACK = "chemmix"
 TEXMAP = {"e1u1/metal2_1": "miasto/beton", "e1u1/sky1": "miasto/niebo"}
 FACE = re.compile(r"^(\s*\(.*?\)\s*\(.*?\)\s*\(.*?\))\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)(?:\s+(-?\d+)\s+(-?\d+)\s+(-?\d+))?\s*$")
 
@@ -131,6 +132,8 @@ def convert_map():
         if cn in ENT:
             e["kv"] = [[k, ENT[cn] if k == "classname" else v] for k, v in e["kv"]]
             stats["ents"][ENT[cn]] = stats["ents"].get(ENT[cn], 0) + 1
+        if cn == "worldspawn" and "soundtrack" not in kv:
+            e["kv"].append(["soundtrack", SOUNDTRACK])               # background music from SinCity / biodm
         if cn in MONSTERS:
             scn, mdl = MONSTERS[cn]
             e["kv"] = [[k, scn if k == "classname" else v] for k, v in e["kv"] if k != "spawnflags"] + [["model", mdl], ["anim", "idle1"]]
