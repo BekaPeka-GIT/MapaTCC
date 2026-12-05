@@ -567,6 +567,8 @@ def spiral_stairs(cx, cy, z0, z1):
 roof_spots = []
 # ---- doors and passages placed by hand on the planning drawings (metres). An opening is cut in every building
 #      whose wall runs through the point, so a passage through a shared wall opens both walls.
+SHOP_SPAWN_AT = ("29", 0.227)   # "Delikatesy u Teresy": the left door of nr 29 seen from the street; every spawn is in front of it
+SHOP_DOOR = []
 CUSTOM_DOORS = [
     # (x, y, width, height, label)
     (None, None, 52, DOOR_H, "12H"),            # 29A entrance (computed below from the 29A layout)
@@ -1029,6 +1031,11 @@ for bi, (t, p) in enumerate(polys):
                 ops = custom_ops(a, b, L)
             elif num in OPENINGS:
                 ops = [(pos(f), w, zb, zt, kind) for (f, w, zb, zt, kind) in OPENINGS[num]]
+                if num == SHOP_SPAWN_AT[0]:                     # remember the shop door for the spawn point
+                    s_ = pos(SHOP_SPAWN_AT[1]); qx, qy = a[0] + ux * s_, a[1] + uy * s_
+                    nx_, ny_ = -uy, ux
+                    if point_in(p, qx + nx_ * 20, qy + ny_ * 20): nx_, ny_ = -nx_, -ny_
+                    SHOP_DOOR[:] = [qx, qy, nx_, ny_, ux, uy]
             else:
                 ops = [(L / 2, DOOR_W, 0, DOOR_H, "plain")] + [(pos(f), DOOR_W, 0, DOOR_H, "plain") for f in EXTRA_DOORS.get(num, [])]
             if not replace_doors and not is_club(p):
@@ -1247,6 +1254,8 @@ for hw, line, w in road_lines:
             road_samples.append((a_[0] + (b_[0] - a_[0]) * s_, a_[1] + (b_[1] - a_[1]) * s_, ang, w, hw))
 rnd.shuffle(road_samples)
 
+SHOP_ZONE = (SHOP_DOOR[0] + SHOP_DOOR[2] * 90, SHOP_DOOR[1] + SHOP_DOOR[3] * 90, 170)   # keep the shop front clear for the spawns
+cover.append(SHOP_ZONE)
 n_car = n_bar = n_cont = 0
 for (x, y, ang, w, hw) in road_samples:
     nx, ny = -math.sin(ang), math.cos(ang)
@@ -1273,6 +1282,7 @@ for g in parkings:                                               # containers on
         cx_ = sum(q[0] for q in p_) / len(p_); cy_ = sum(q[1] for q in p_) / len(p_)
         if point_in(p_, cx_, cy_) and place_ok(cx_, cy_, 80):
             container(cx_, cy_, rnd.uniform(0, math.pi), True); cover.append((cx_, cy_, 80)); n_cont += 1
+cover.remove(SHOP_ZONE)
 print("cover:", n_real, "cars from photo +", n_car, "extra cars,", n_bar, "barricades,", n_cont, "containers")
 
 # ------------------------------------------------------------------ outdoor light
@@ -1302,22 +1312,18 @@ for hw, line, w in road_lines:
             if free(x, y): street_pts.append((x, y))
 random.shuffle(street_pts)
 
-if home_spot and home_spot[2]:
-    sx, sy = home_spot[2]
-else:
-    sx, sy = street_pts[0]
-ang = int(math.degrees(math.atan2(-sy, -sx))) % 360
-ent("info_player_start", sx, sy, 32, angle=str(ang))
-ent("info_player_deathmatch", sx, sy, 32, angle=str(ang))
-
-# spread DM spawns: greedy farthest points
-chosen = [(sx, sy)]
-for _ in range(15):
-    best = max(street_pts, key=lambda q: min(math.hypot(q[0] - c[0], q[1] - c[1]) for c in chosen))
-    chosen.append(best)
-    ent("info_player_deathmatch", best[0], best[1], 32, angle=str(random.choice([0, 90, 180, 270])))
-for (x, y, door) in building_spots[::6]:
-    ent("info_player_deathmatch", x, y, 32, angle="0")
+# every spawn (single player and deathmatch) is on the pavement in front of "Delikatesy u Teresy", facing the shop
+qx, qy, nx_, ny_, ux_, uy_ = SHOP_DOOR
+ang = int(round(math.degrees(math.atan2(-ny_, -nx_)))) % 360
+spots = []
+for d_, o_ in ((56, 0), (56, -64), (56, 64), (120, 0), (120, -64), (120, 64)):
+    x, y = qx + nx_ * d_ + ux_ * o_, qy + ny_ * d_ + uy_ * o_
+    if not inside_any(x, y) and free(x, y): spots.append((x, y))
+assert spots, "no free spot in front of the shop"
+ent("info_player_start", spots[0][0], spots[0][1], 32, angle=str(ang))
+for x, y in spots:
+    ent("info_player_deathmatch", x, y, 32, angle=str(ang))
+chosen = list(spots)
 
 weapons = ["weapon_supershotgun", "weapon_machinegun", "weapon_chaingun", "weapon_grenadelauncher",
            "weapon_rocketlauncher", "weapon_hyperblaster", "weapon_railgun"]

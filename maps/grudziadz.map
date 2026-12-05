@@ -18190,128 +18190,38 @@
 }
 {
 "classname" "info_player_start"
-"origin" "41 -185 32"
+"origin" "-73 -218 32"
 "angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "41 -185 32"
+"origin" "-73 -218 32"
 "angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "2082 2325 32"
-"angle" "0"
+"origin" "-136 -232 32"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-2170 -2255 32"
-"angle" "90"
+"origin" "-11 -205 32"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-511 2356 32"
-"angle" "180"
+"origin" "-60 -281 32"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "2308 -700 32"
-"angle" "0"
+"origin" "-122 -294 32"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-43 -2349 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-1547 -651 32"
-"angle" "90"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1900 718 32"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-246 1056 32"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "241 -1365 32"
-"angle" "270"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1087 2219 32"
-"angle" "270"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1308 -23 32"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-854 1567 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1683 1639 32"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-806 -492 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-2288 -808 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "892 -1830 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-365 -42 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "799 197 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "630 1934 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-386 441 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-847 964 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-1663 -101 32"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "61 806 32"
-"angle" "0"
+"origin" "2 -267 32"
+"angle" "102"
 }
 {
 "classname" "weapon_railgun"
@@ -18484,4 +18394,12 @@
 {
 "classname" "item_quad"
 "origin" "-2217 -2409 32"
+}
+{
+"classname" "item_armor_body"
+"origin" "-43 -2349 32"
+}
+{
+"classname" "item_health_mega"
+"origin" "-635 2132 32"
 }

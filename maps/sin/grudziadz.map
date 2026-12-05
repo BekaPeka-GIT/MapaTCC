@@ -1091,128 +1091,38 @@
 }
 {
 "classname" "info_player_start"
-"origin" "53.3 -240.5 6.2"
+"origin" "-94.9 -283.4 6.2"
 "angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "53.3 -240.5 6.2"
+"origin" "-94.9 -283.4 6.2"
 "angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "2706.6 3022.5 6.2"
-"angle" "0"
+"origin" "-176.8 -301.6 6.2"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-2821 -2931.5 6.2"
-"angle" "90"
+"origin" "-14.3 -266.5 6.2"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-664.3 3062.8 6.2"
-"angle" "180"
+"origin" "-78 -365.3 6.2"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "3000.4 -910 6.2"
-"angle" "0"
+"origin" "-158.6 -382.2 6.2"
+"angle" "102"
 }
 {
 "classname" "info_player_deathmatch"
-"origin" "-55.9 -3053.7 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-2011.1 -846.3 6.2"
-"angle" "90"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "2470 933.4 6.2"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-319.8 1372.8 6.2"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "313.3 -1774.5 6.2"
-"angle" "270"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1413.1 2884.7 6.2"
-"angle" "270"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1700.4 -29.9 6.2"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-1110.2 2037.1 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "2187.9 2130.7 6.2"
-"angle" "180"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-1047.8 -639.6 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-2974.4 -1050.4 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1159.6 -2379 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-474.5 -54.6 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "1038.7 256.1 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "819 2514.2 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-501.8 573.3 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-1101.1 1253.2 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "-2161.9 -131.3 6.2"
-"angle" "0"
-}
-{
-"classname" "info_player_deathmatch"
-"origin" "79.3 1047.8 6.2"
-"angle" "0"
+"origin" "2.6 -347.1 6.2"
+"angle" "102"
 }
 {
 "classname" "weapon_sniperrifle"
@@ -1385,6 +1295,14 @@
 {
 "classname" "Health_100"
 "origin" "-2882.1 -3131.7 41.6"
+}
+{
+"classname" "Armor_FlakPants"
+"origin" "-55.9 -3053.7 41.6"
+}
+{
+"classname" "Health_100"
+"origin" "-825.5 2771.6 41.6"
 }
 {
 "classname" "detail"
