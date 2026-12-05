@@ -18364,6 +18364,62 @@
 "origin" "-1703 -1241 424"
 }
 {
+"classname" "weapon_rocketlauncher"
+"origin" "-330 662 32"
+}
+{
+"classname" "weapon_supershotgun"
+"origin" "-343 730 32"
+}
+{
+"classname" "weapon_machinegun"
+"origin" "-357 795 32"
+}
+{
+"classname" "weapon_grenadelauncher"
+"origin" "-369 855 32"
+}
+{
+"classname" "ammo_rockets"
+"origin" "-278 662 32"
+}
+{
+"classname" "ammo_shells"
+"origin" "-293 730 32"
+}
+{
+"classname" "ammo_bullets"
+"origin" "-308 795 32"
+}
+{
+"classname" "ammo_grenades"
+"origin" "-322 855 32"
+}
+{
+"classname" "weapon_hyperblaster"
+"origin" "-344 414 32"
+}
+{
+"classname" "weapon_chaingun"
+"origin" "-429 469 32"
+}
+{
+"classname" "weapon_shotgun"
+"origin" "-359 484 32"
+}
+{
+"classname" "ammo_cells"
+"origin" "-413 398 32"
+}
+{
+"classname" "ammo_bullets"
+"origin" "-352 449 32"
+}
+{
+"classname" "ammo_shells"
+"origin" "-421 434 32"
+}
+{
 "classname" "item_health"
 "origin" "1948 -1360 32"
 }

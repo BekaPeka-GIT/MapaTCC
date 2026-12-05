@@ -1379,6 +1379,19 @@ for k, (x, y, z) in enumerate(order):
     ent(wpn, x, y, z + 24)
     ent(ammo[wpn], x + 32, y, z + 24)
 print("schody/dachy z bronia:", len(roof_spots))
+# weapons and ammo in the flour store (behind the new 7/8 wall) and in the pastry shop (Ciastkarnia), metres
+ROOM_ITEMS = [
+    # Magazyn mąki: weapons along the west wall, ammo along the courtyard wall
+    ("weapon_rocketlauncher", -13.2, 26.5), ("weapon_supershotgun", -13.75, 29.2), ("weapon_machinegun", -14.28, 31.8),
+    ("weapon_grenadelauncher", -14.77, 34.2),
+    ("ammo_rockets", -11.12, 26.5), ("ammo_shells", -11.74, 29.2), ("ammo_bullets", -12.34, 31.8), ("ammo_grenades", -12.9, 34.2),
+    # Ciastkarnia
+    ("weapon_hyperblaster", -13.79, 16.59), ("weapon_chaingun", -17.19, 18.79), ("weapon_shotgun", -14.39, 19.39),
+    ("ammo_cells", -16.54, 15.94), ("ammo_bullets", -14.09, 17.99), ("ammo_shells", -16.87, 17.37),
+]
+for (cn, xm, ym) in ROOM_ITEMS:
+    assert inside_any(xm * U, ym * U), cn
+    ent(cn, xm * U, ym * U, 32)
 inside_items = ["item_health", "item_armor_shard", "ammo_shells", "ammo_bullets", "item_health_large", "item_armor_jacket"]
 for k, (x, y, door) in enumerate(building_spots[1::3]):
     ent(inside_items[k % len(inside_items)], x + 24, y, 32)

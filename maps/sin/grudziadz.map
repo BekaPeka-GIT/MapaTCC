@@ -1241,6 +1241,62 @@
 "origin" "-2213.9 -1613.3 551.2"
 }
 {
+"classname" "weapon_rocketlauncher"
+"origin" "-429 860.6 41.6"
+}
+{
+"classname" "weapon_shotgun"
+"origin" "-445.9 949 41.6"
+}
+{
+"classname" "weapon_assaultrifle"
+"origin" "-464.1 1033.5 41.6"
+}
+{
+"classname" "weapon_magnum"
+"origin" "-479.7 1111.5 41.6"
+}
+{
+"classname" "Ammo_Rockets"
+"origin" "-361.4 860.6 41.6"
+}
+{
+"classname" "Ammo_Shotgun"
+"origin" "-380.9 949 41.6"
+}
+{
+"classname" "Ammo_Magnum"
+"origin" "-400.4 1033.5 41.6"
+}
+{
+"classname" "Ammo_Plasma"
+"origin" "-418.6 1111.5 41.6"
+}
+{
+"classname" "weapon_pulserifle"
+"origin" "-447.2 538.2 41.6"
+}
+{
+"classname" "weapon_pulserifle"
+"origin" "-557.7 609.7 41.6"
+}
+{
+"classname" "weapon_magnum"
+"origin" "-466.7 629.2 41.6"
+}
+{
+"classname" "Ammo_Pulse"
+"origin" "-536.9 517.4 41.6"
+}
+{
+"classname" "Ammo_Magnum"
+"origin" "-457.6 583.7 41.6"
+}
+{
+"classname" "Ammo_Shotgun"
+"origin" "-547.3 564.2 41.6"
+}
+{
 "classname" "Health_020"
 "origin" "2532.4 -1768 41.6"
 }
