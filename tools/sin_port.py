@@ -80,6 +80,9 @@ ENT = {"weapon_machinegun": "weapon_assaultrifle", "weapon_supershotgun": "weapo
        "ammo_bullets": "Ammo_Magnum", "ammo_shells": "Ammo_Shotgun", "ammo_cells": "Ammo_Pulse", "ammo_slugs": "Ammo_SniperRifle",
        "ammo_grenades": "Ammo_Plasma", "ammo_rockets": "Ammo_Rockets",
        "item_health": "Health_020", "item_health_large": "Health_050", "item_armor_jacket": "Armor_FlakJacket", "item_armor_shard": "Armor_RiotHelmet"}
+# Quake 2 soldiers -> SiN thugs (the .def sets the actor class, weapon and health); "Lulek" enemies
+MONSTERS = {"monster_soldier": ("monster_thug_shotgun", "thug_shtg.def"), "monster_soldier_light": ("monster_thug_magnum", "thug_mag.def"),
+            "monster_soldier_ss": ("monster_thug_assaultrifle", "thug_ass.def")}
 TEXMAP = {"e1u1/metal2_1": "miasto/beton", "e1u1/sky1": "miasto/niebo"}
 FACE = re.compile(r"^(\s*\(.*?\)\s*\(.*?\)\s*\(.*?\))\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)(?:\s+(-?\d+)\s+(-?\d+)\s+(-?\d+))?\s*$")
 
@@ -128,12 +131,16 @@ def convert_map():
         if cn in ENT:
             e["kv"] = [[k, ENT[cn] if k == "classname" else v] for k, v in e["kv"]]
             stats["ents"][ENT[cn]] = stats["ents"].get(ENT[cn], 0) + 1
+        if cn in MONSTERS:
+            scn, mdl = MONSTERS[cn]
+            e["kv"] = [[k, scn if k == "classname" else v] for k, v in e["kv"] if k != "spawnflags"] + [["model", mdl], ["anim", "idle1"]]
+            stats["ents"][scn] = stats["ents"].get(scn, 0) + 1
         if K != 1:
             nkv = []
             for k, v in e["kv"]:
                 if k == "origin":
                     o = [float(t) for t in v.split()]
-                    if cn.startswith("info_player"): o[2] = (o[2] - Q2_FEET - 4) * K + 1   # 1 above the floor like Ritual's maps (the game lifts the player 17 more)
+                    if cn.startswith("info_player") or cn in MONSTERS: o[2] = (o[2] - Q2_FEET - 4) * K + 1   # 1 above the floor like Ritual's maps (the game lifts the player 17 more)
                     else: o[2] *= K
                     v = "%g %g %g" % (o[0] * K, o[1] * K, o[2])
                 elif k == "light" and cn == "light":

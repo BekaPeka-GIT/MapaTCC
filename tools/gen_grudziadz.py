@@ -1392,6 +1392,33 @@ ROOM_ITEMS = [
 for (cn, xm, ym) in ROOM_ITEMS:
     assert inside_any(xm * U, ym * U), cn
     ent(cn, xm * U, ym * U, 32)
+# "Lulek" enemies at the far (west) end of ul. Narutowicza; single player only (deathmatch removes monsters)
+LULEK_TYPES = ["monster_soldier_ss", "monster_soldier", "monster_soldier_light", "monster_soldier", "monster_soldier_ss"]
+def _naru_line():
+    cands = [ln for hw, ln, w in road_lines if hw == "residential" and min(q[0] for q in ln) < -2000 and max(q[0] for q in ln) > 300]
+    ln = cands[0]
+    return ln if ln[0][0] < ln[-1][0] else ln[::-1]            # from the west end
+_nl = _naru_line(); _seg = [math.dist(_nl[i], _nl[i + 1]) for i in range(len(_nl) - 1)]
+def _along(d):
+    for i, L_ in enumerate(_seg):
+        if d <= L_:
+            a, b = _nl[i], _nl[i + 1]; u_ = ((b[0] - a[0]) / L_, (b[1] - a[1]) / L_)
+            return a[0] + u_[0] * d, a[1] + u_[1] * d, u_
+        d -= L_
+LULKI = []
+d_ = 260
+for k, cn in enumerate(LULEK_TYPES):
+    while True:                                                  # next free spot along the street (no barricade / container / building)
+        x, y, u_ = _along(d_)
+        off = (-1) ** k * 28
+        x, y = x - u_[1] * off, y + u_[0] * off
+        d_ += 40
+        if not inside_any(x, y) and free(x, y) and abs(x) < LIM - 64 and abs(y) < LIM - 64: break
+    d_ += 90
+    ang = int(round(math.degrees(math.atan2(u_[1], u_[0])))) % 360      # facing along the street, towards the shop
+    ent(cn, x, y, 32, angle=str(ang), targetname="lulek")
+    LULKI.append((x, y))
+print("Lulki:", [(round(x), round(y)) for x, y in LULKI])
 inside_items = ["item_health", "item_armor_shard", "ammo_shells", "ammo_bullets", "item_health_large", "item_armor_jacket"]
 for k, (x, y, door) in enumerate(building_spots[1::3]):
     ent(inside_items[k % len(inside_items)], x + 24, y, 32)

@@ -1297,6 +1297,46 @@
 "origin" "-547.3 564.2 41.6"
 }
 {
+"classname" "monster_thug_assaultrifle"
+"origin" "-2873 -993.2 6.2"
+"angle" "12"
+"targetname" "lulek"
+"model" "thug_ass.def"
+"anim" "idle1"
+}
+{
+"classname" "monster_thug_shotgun"
+"origin" "-2693.6 -1030.9 6.2"
+"angle" "12"
+"targetname" "lulek"
+"model" "thug_shtg.def"
+"anim" "idle1"
+}
+{
+"classname" "monster_thug_magnum"
+"origin" "-2542.8 -924.3 6.2"
+"angle" "12"
+"targetname" "lulek"
+"model" "thug_mag.def"
+"anim" "idle1"
+}
+{
+"classname" "monster_thug_shotgun"
+"origin" "-2362.1 -959.4 6.2"
+"angle" "12"
+"targetname" "lulek"
+"model" "thug_shtg.def"
+"anim" "idle1"
+}
+{
+"classname" "monster_thug_assaultrifle"
+"origin" "-2212.6 -852.8 6.2"
+"angle" "12"
+"targetname" "lulek"
+"model" "thug_ass.def"
+"anim" "idle1"
+}
+{
 "classname" "Health_020"
 "origin" "2532.4 -1768 41.6"
 }

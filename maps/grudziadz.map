@@ -18420,6 +18420,36 @@
 "origin" "-421 434 32"
 }
 {
+"classname" "monster_soldier_ss"
+"origin" "-2210 -764 32"
+"angle" "12"
+"targetname" "lulek"
+}
+{
+"classname" "monster_soldier"
+"origin" "-2072 -793 32"
+"angle" "12"
+"targetname" "lulek"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "-1956 -711 32"
+"angle" "12"
+"targetname" "lulek"
+}
+{
+"classname" "monster_soldier"
+"origin" "-1817 -738 32"
+"angle" "12"
+"targetname" "lulek"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "-1702 -656 32"
+"angle" "12"
+"targetname" "lulek"
+}
+{
 "classname" "item_health"
 "origin" "1948 -1360 32"
 }
