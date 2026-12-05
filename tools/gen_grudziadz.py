@@ -569,6 +569,37 @@ roof_spots = []
 #      whose wall runs through the point, so a passage through a shared wall opens both walls.
 SHOP_SPAWN_AT = ("29", 0.227)   # "Delikatesy u Teresy": the left door of nr 29 seen from the street; every spawn is in front of it
 SHOP_DOOR = []
+# extra interior walls with a door, across the building through a point (metres); square to the building's long axis
+PARTITIONS = [((-11.8, 24.0), "7/8 C-D (nr 29)", "west")]   # door: "middle", "east" or "west" end of the wall
+
+def partition_wall(p, c_m, side="middle"):
+    cx, cy = c_m[0] * U, c_m[1] * U
+    n = len(p)
+    e = max(range(n), key=lambda i: math.dist(p[i], p[(i + 1) % n]))
+    L_ = math.dist(p[e], p[(e + 1) % n]); ax = ((p[(e + 1) % n][0] - p[e][0]) / L_, (p[(e + 1) % n][1] - p[e][1]) / L_)
+    bx = (-ax[1], ax[0])
+    ts = []
+    for i in range(n):                                   # where the line c + bx*t crosses the outline
+        a, b = p[i], p[(i + 1) % n]
+        dx, dy = b[0] - a[0], b[1] - a[1]; den = bx[0] * dy - bx[1] * dx
+        if abs(den) < 1e-9: continue
+        t = ((a[0] - cx) * dy - (a[1] - cy) * dx) / den
+        s_ = ((a[0] - cx) * bx[1] - (a[1] - cy) * bx[0]) / den
+        if 0 <= s_ <= 1: ts.append(t)
+    t0, t1 = max(t for t in ts if t < 0), min(t for t in ts if t > 0)
+    o = (cx, cy)
+    tex = M + "tynk_bialy"
+    dc = 0
+    if side in ("east", "west"):                         # door next to the east / west end, clear of the outer wall
+        east_is_t1 = bx[0] > 0
+        near_t1 = east_is_t1 == (side == "east")
+        dc = t1 - WALL - DOOR_W / 2 - 6 if near_t1 else t0 + WALL + DOOR_W / 2 + 6
+    frame_box(o, ax, bx, -4, 4, t0, dc - DOOR_W / 2, 0, LEVEL, tex)
+    frame_box(o, ax, bx, -4, 4, dc + DOOR_W / 2, t1, 0, LEVEL, tex)
+    frame_box(o, ax, bx, -4, 4, dc - DOOR_W / 2, dc + DOOR_W / 2, DOOR_H, LEVEL, tex)
+    for sg in (-1, 1):                                   # a lamp on each side of the new wall
+        light(cx + ax[0] * sg * 60, cy + ax[1] * sg * 60, LEVEL - 20, int(LIN * 0.7), "1 0.92 0.75")
+
 CUSTOM_DOORS = [
     # (x, y, width, height, label)
     (None, None, 52, DOOR_H, "12H"),            # 29A entrance (computed below from the 29A layout)
@@ -1166,6 +1197,10 @@ for bi, (t, p) in enumerate(polys):
             building_spots.append((x, y, best[2]))
         if point_in(p, 0, 0):
             home_spot = (x, y, best[2] if best else None)
+    for (c_m, lbl_, side_) in PARTITIONS:
+        if point_in(p, c_m[0] * U, c_m[1] * U):
+            CUR["poly"] = None
+            partition_wall(p, c_m, side_)
     if is_club(p) and door_edge is not None:
         CUR["poly"] = None; CUR_TOP[0] = top
         club_interior(p, door_edge)
